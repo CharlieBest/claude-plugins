@@ -1,0 +1,25 @@
+{
+  "name": "fortigate-toolkit",
+  "displayName": "FortiGate Toolkit",
+  "version": "0.1.0",
+  "description": "Read-only FortiGate access for Claude: audit policies, explain why traffic is blocked, review rule changes and write FortiOS change plans.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/fortigate-toolkit",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["fortigate", "fortinet", "firewall", "mcp", "msp"],
+  "userConfig": {
+    "config_path": {
+      "type": "file",
+      "title": "fortigate-mcp config file",
+      "description": "Path to your fortigate-mcp.yaml listing devices. Leave empty to use the built-in demo firewall.",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "fortigate": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/start-mcp.sh",
+      "args": ["${user_config.config_path}"]
+    }
+  }
+}

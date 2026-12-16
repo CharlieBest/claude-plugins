@@ -1,0 +1,45 @@
+{
+  "name": "charliebest-plugins",
+  "description": "Plugins and skill packs for MSP engineers, hospitality businesses and AI engineering: FortiGate tooling, M365/HaloPSA/NinjaOne workflows, AI safety hooks, eval-driven development, and hospitality operations.",
+  "owner": {
+    "name": "CharlieBest",
+    "url": "https://github.com/CharlieBest"
+  },
+  "plugins": [
+    {
+      "name": "fortigate-toolkit",
+      "source": "./plugins/fortigate-toolkit",
+      "description": "Read-only FortiGate MCP server, /fw-audit and /why-blocked commands, a firewall-reviewer subagent, and a skill for writing FortiOS change plans.",
+      "category": "networking",
+      "tags": ["fortigate", "fortinet", "firewall", "msp", "security"]
+    },
+    {
+      "name": "msp-skills",
+      "source": "./plugins/msp-skills",
+      "description": "Skills for MSP engineers: M365 starters and leavers, HaloPSA ticket triage, client-friendly incident reports, NinjaOne patch summaries.",
+      "category": "it-operations",
+      "tags": ["msp", "m365", "halopsa", "ninjaone", "service-desk"]
+    },
+    {
+      "name": "ai-safety-gate",
+      "source": "./plugins/ai-safety-gate",
+      "description": "Hooks that stop secrets and personal data reaching the model or a git commit, plus /redteam to attack your own AI agent with llm-redteam.",
+      "category": "security",
+      "tags": ["security", "pii", "secrets", "hooks", "red-team"]
+    },
+    {
+      "name": "eval-driven-dev",
+      "source": "./plugins/eval-driven-dev",
+      "description": "/eval runs llm-eval-harness against a baseline and reports regressions; an eval-writer subagent turns bug reports into new test cases.",
+      "category": "ai-engineering",
+      "tags": ["evals", "testing", "llm", "ci"]
+    },
+    {
+      "name": "hospitality-ops",
+      "source": "./plugins/hospitality-ops",
+      "description": "Skills for bars, restaurants and hotels: UK 14-allergen matrix builder, rota planner with Working Time Regulations checks, supplier price comparison, guest complaint replies.",
+      "category": "hospitality",
+      "tags": ["hospitality", "allergens", "rota", "procurement", "customer-service"]
+    }
+  ]
+}

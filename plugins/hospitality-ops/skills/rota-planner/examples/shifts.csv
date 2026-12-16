@@ -1,0 +1,11 @@
+day,role,start,end,headcount
+Fri,bar,17:00,02:00,2
+Fri,floor,17:00,23:00,2
+Fri,kitchen,16:00,22:00,1
+Sat,bar,12:00,18:00,1
+Sat,bar,18:00,02:00,2
+Sat,floor,12:00,17:00,1
+Sat,floor,17:00,23:30,2
+Sat,kitchen,12:00,22:00,1
+Sun,floor,12:00,18:00,1
+Sun,kitchen,12:00,20:00,1

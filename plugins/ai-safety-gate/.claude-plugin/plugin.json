@@ -1,0 +1,31 @@
+{
+  "name": "ai-safety-gate",
+  "displayName": "AI Safety Gate",
+  "version": "0.1.0",
+  "description": "Hooks that stop secrets and personal data reaching the model or a git commit, plus /redteam to attack your own AI agent with llm-redteam.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["security", "secrets", "pii", "gdpr", "hooks", "red-team"],
+  "userConfig": {
+    "pii_mode": {
+      "type": "string",
+      "title": "Personal data in prompts",
+      "description": "warn = allow with a warning, block = reject the prompt, off = don't check. Secrets are always blocked.",
+      "options": ["warn", "block", "off"],
+      "default": "warn"
+    },
+    "pii_allow": {
+      "type": "string",
+      "title": "Allowed values",
+      "description": "Comma-separated emails/numbers that are fine to send, e.g. your business's public contact details.",
+      "default": ""
+    },
+    "pii_shield_url": {
+      "type": "string",
+      "title": "pii-shield URL (optional)",
+      "description": "If you run pii-shield (github.com/CharlieBest/pii-shield), e.g. http://localhost:8090, use it for detection.",
+      "default": ""
+    }
+  }
+}

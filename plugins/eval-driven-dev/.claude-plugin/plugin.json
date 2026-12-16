@@ -1,0 +1,10 @@
+{
+  "name": "eval-driven-dev",
+  "displayName": "Eval-Driven Development",
+  "version": "0.1.0",
+  "description": "Treat prompts and agents like code: /eval runs llm-eval-harness against a baseline and reports regressions; an eval-writer subagent turns bug reports into test cases; a hook reminds you to run evals after prompt changes.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["evals", "testing", "llm", "agents", "ci", "regression"]
+}

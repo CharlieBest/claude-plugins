@@ -1,0 +1,8 @@
+Organization,Device Name,Patch Name,Severity,Status,Last Contact
+Copper Lantern,CL-OFFICE-01,KB5034441 Security Update,Critical,Failed,2026-12-15
+Copper Lantern,CL-OFFICE-02,KB5034441 Security Update,Critical,Failed,2026-12-15
+Copper Lantern,CL-TILL-01,KB5048685 Cumulative Update,Security,Installed - Reboot Required,2026-12-16
+Copper Lantern,CL-TILL-02,KB5048685 Cumulative Update,Security,Installed,2026-12-16
+Copper Lantern,CL-MGR-LAPTOP,KB5048685 Cumulative Update,Security,Pending,2026-11-02
+Copper Lantern,CL-TILL-02,Adobe Reader 24.1,Optional,Failed,2026-12-16
+Tattu Leeds,TL-OFFICE-01,KB5048685 Cumulative Update,Security,Installed,2026-12-16

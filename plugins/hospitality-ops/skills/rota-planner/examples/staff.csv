@@ -1,0 +1,6 @@
+name,role,age,hourly_rate,max_hours_week,available
+Asha,bar;floor,27,13.50,45,any
+Daniel,bar,22,12.60,40,any
+Ewa,floor,19,12.60,30,Thu 16:00-23:59;Fri 16:00-02:00;Sat 10:00-02:00;Sun 10:00-23:00
+Tom,kitchen,35,14.20,48,any
+Mia,floor,17,9.00,20,Fri 16:00-21:00;Sat 11:00-21:00;Sun 11:00-19:00

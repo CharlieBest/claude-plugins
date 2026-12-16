@@ -1,0 +1,10 @@
+{
+  "name": "hospitality-ops",
+  "displayName": "Hospitality Ops",
+  "version": "0.1.0",
+  "description": "Skills for bars, restaurants and hotels: UK 14-allergen matrix builder, rota planner with Working Time Regulations checks, supplier price comparison, and guest complaint replies.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["hospitality", "restaurant", "allergens", "rota", "procurement", "reviews"]
+}
