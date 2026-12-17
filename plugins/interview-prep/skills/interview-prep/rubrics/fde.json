@@ -1,0 +1,89 @@
+{
+  "name": "fde",
+  "title": "Forward Deployed Engineer interview",
+  "scale": {
+    "1": "Below bar",
+    "2": "Approaching bar",
+    "3": "Meets bar",
+    "4": "Exceeds bar"
+  },
+  "dimensions": [
+    {
+      "id": "discovery",
+      "name": "Customer discovery",
+      "weight": 1.3,
+      "levels": {
+        "1": "Jumps to a solution; doesn't find out the real problem",
+        "2": "Asks about requirements but takes the request at face value",
+        "3": "Finds the underlying business problem, success metric, constraints and stakeholders",
+        "4": "Reframes the ask when the stated request isn't the real need; finds the metric that matters to the buyer"
+      }
+    },
+    {
+      "id": "solutioning",
+      "name": "Technical solutioning",
+      "weight": 1.2,
+      "levels": {
+        "1": "No feasible solution",
+        "2": "A plausible solution that ignores the customer's environment (data, security, existing systems)",
+        "3": "A practical design that fits their stack, data access, security and team",
+        "4": "A phased plan: thin slice that proves value in days, then hardening, with clear integration points"
+      }
+    },
+    {
+      "id": "ai_judgement",
+      "name": "AI/LLM judgement",
+      "weight": 1.2,
+      "levels": {
+        "1": "Treats the model as magic; no failure modes",
+        "2": "Knows prompting/RAG basics; vague about quality or risk",
+        "3": "Plans evals, handles hallucination, data leakage and cost/latency; knows when not to use an LLM",
+        "4": "Designs the eval set with the customer, sets measurable acceptance criteria, has guardrails and fallbacks"
+      }
+    },
+    {
+      "id": "shipping",
+      "name": "Pragmatism and shipping",
+      "weight": 1.0,
+      "levels": {
+        "1": "Over-engineers or can't decide",
+        "2": "Delivers but gold-plates or cuts the wrong corners",
+        "3": "Ships the smallest thing that proves value; deliberate about tech debt",
+        "4": "Time-boxes, de-risks the riskiest assumption first, and turns field learnings into product feedback"
+      }
+    },
+    {
+      "id": "communication",
+      "name": "Stakeholder communication",
+      "weight": 1.1,
+      "levels": {
+        "1": "Jargon-heavy or unclear; can't explain to non-technical people",
+        "2": "Clear with engineers, weaker with executives or end users",
+        "3": "Adjusts to the audience; sets expectations and says no politely",
+        "4": "Handles pushback and bad news calmly; builds trust; writes crisp updates"
+      }
+    },
+    {
+      "id": "ownership",
+      "name": "Ownership and ambiguity",
+      "weight": 0.9,
+      "levels": {
+        "1": "Waits for direction; blames others",
+        "2": "Owns assigned work; stalls when things are ambiguous",
+        "3": "Takes ownership end to end; makes progress with incomplete information",
+        "4": "Spots and fixes problems outside their remit; leaves the customer better set up"
+      }
+    },
+    {
+      "id": "debugging",
+      "name": "Live debugging depth",
+      "weight": 0.9,
+      "levels": {
+        "1": "Guesses at causes",
+        "2": "Debugs methodically only with help",
+        "3": "Systematic: reproduces, isolates, reads logs/traces, checks assumptions",
+        "4": "Fast, hypothesis-driven debugging across layers (network, auth, data, model) under customer pressure"
+      }
+    }
+  ]
+}

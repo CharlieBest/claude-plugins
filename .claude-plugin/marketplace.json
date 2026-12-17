@@ -1,6 +1,6 @@
 {
   "name": "charliebest-plugins",
-  "description": "Plugins and skill packs for MSP engineers, hospitality businesses and AI consultancies: HaloPSA, NinjaOne, multi-tenant Microsoft 365, FortiGate (single device and whole fleet), email DNS security, AI safety hooks, eval-driven development, hospitality operations and AI consulting.",
+  "description": "Plugins and skill packs for MSP and platform engineers, hospitality businesses, AI consultancies and everyday developer tooling: HaloPSA, NinjaOne, multi-tenant Microsoft 365, FortiGate (single device and whole fleet), email DNS security, AI safety hooks and agent permission policies, eval-driven development, incident command, homelab, context linting, interview prep, dotfiles, hospitality operations and AI consulting.",
   "owner": {
     "name": "CharlieBest",
     "url": "https://github.com/CharlieBest"
@@ -144,6 +144,85 @@
         "ai-strategy",
         "proposal",
         "pricing"
+      ]
+    },
+    {
+      "name": "agent-permissions",
+      "source": "./plugins/agent-permissions",
+      "description": "A YAML policy engine for Claude Code: per-agent allow/ask/deny rules for bash commands, files read and written, network hosts and MCP tools, enforced by a PreToolUse hook with an audit log.",
+      "category": "security",
+      "tags": [
+        "security",
+        "permissions",
+        "policy",
+        "governance",
+        "subagents",
+        "audit"
+      ]
+    },
+    {
+      "name": "context-doctor",
+      "source": "./plugins/context-doctor",
+      "description": "Lints your Claude Code setup: oversized or conflicting CLAUDE.md files, stale paths and scripts, weak skill descriptions, broken hooks and leaked secrets, with a 0-100 score and guided fixes.",
+      "category": "developer-experience",
+      "tags": [
+        "claude-md",
+        "context",
+        "skills",
+        "hooks",
+        "lint"
+      ]
+    },
+    {
+      "name": "incident-commander",
+      "source": "./plugins/incident-commander",
+      "description": "Runs an outage end to end: severity triage, a timestamped log, status-page updates on a cadence, TTD/TTM/TTR metrics and a blameless postmortem with owned actions.",
+      "category": "it-operations",
+      "tags": [
+        "incident",
+        "on-call",
+        "sre",
+        "postmortem",
+        "status-page"
+      ]
+    },
+    {
+      "name": "homelab",
+      "source": "./plugins/homelab",
+      "description": "Proxmox, Docker Compose behind Traefik with real TLS, Tailscale and 3-2-1 backups, plus a compose security linter and a backup freshness checker.",
+      "category": "infrastructure",
+      "tags": [
+        "homelab",
+        "proxmox",
+        "docker",
+        "traefik",
+        "tailscale",
+        "backups"
+      ]
+    },
+    {
+      "name": "interview-prep",
+      "source": "./plugins/interview-prep",
+      "description": "Mock interviews for FDE, platform, system design and coding roles: a realistic interviewer subagent, weighted rubrics, evidence-based scorecards and progress tracking.",
+      "category": "career",
+      "tags": [
+        "interview",
+        "fde",
+        "platform-engineering",
+        "system-design",
+        "coding"
+      ]
+    },
+    {
+      "name": "dotfiles-agent",
+      "source": "./plugins/dotfiles-agent",
+      "description": "Sets up a new machine from your dotfiles repo, explaining every change: manifest, read-only plan, symlinks with backups, one-command undo and a doctor.",
+      "category": "developer-experience",
+      "tags": [
+        "dotfiles",
+        "setup",
+        "shell",
+        "symlinks"
       ]
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "name": "dotfiles-agent",
+  "displayName": "Dotfiles Agent",
+  "version": "0.1.0",
+  "description": "Sets up a new machine from your dotfiles repo and explains every change: a dotfiles.toml manifest of links, packages and setup steps, a read-only plan, symlinks with automatic backups, one-command undo, and a doctor for drift.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["dotfiles", "setup", "new-machine", "shell", "symlinks", "developer-experience"]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "platform",
+  "title": "Platform engineering interview",
+  "scale": {
+    "1": "Below bar",
+    "2": "Approaching bar",
+    "3": "Meets bar",
+    "4": "Exceeds bar"
+  },
+  "dimensions": [
+    {
+      "id": "devex",
+      "name": "Developer experience and golden paths",
+      "weight": 1.2,
+      "levels": {
+        "1": "Builds infrastructure without thinking about the developers using it",
+        "2": "Mentions self-service but no clear user journey",
+        "3": "Designs golden paths (templates, paved road, portal) from developer needs, with escape hatches",
+        "4": "Treats the platform as a product: user research, adoption metrics (lead time, onboarding time), deprecation plans"
+      }
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure design",
+      "weight": 1.1,
+      "levels": {
+        "1": "Can't describe a coherent environment",
+        "2": "Knows the tools (Kubernetes, Terraform, cloud) but designs are ad hoc",
+        "3": "Sound design: environments, networking, IaC modules, state, multi-account/tenant layout",
+        "4": "Designs for change: module versioning, drift detection, blast-radius limits, migrations without downtime"
+      }
+    },
+    {
+      "id": "delivery",
+      "name": "CI/CD and release safety",
+      "weight": 1.0,
+      "levels": {
+        "1": "Manual deploys; no testing strategy",
+        "2": "Basic pipelines; risky releases",
+        "3": "Fast pipelines with tests, artefact promotion, progressive delivery and rollbacks",
+        "4": "Policy-as-code gates, supply-chain security (signing, SBOM), DORA metrics driving improvements"
+      }
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability and observability",
+      "weight": 1.0,
+      "levels": {
+        "1": "No monitoring plan",
+        "2": "Dashboards and alerts on symptoms only, or alert noise",
+        "3": "SLOs, actionable alerts, logs/metrics/traces, runbooks, incident process",
+        "4": "Error budgets shaping priorities; capacity planning; chaos/DR testing"
+      }
+    },
+    {
+      "id": "security",
+      "name": "Security and multi-tenancy",
+      "weight": 1.0,
+      "levels": {
+        "1": "Security as an afterthought",
+        "2": "Knows the basics (IAM, secrets) but applies them inconsistently",
+        "3": "Least privilege, secret management, network policies, tenant isolation by default",
+        "4": "Secure by default in the golden path so teams can't easily get it wrong; audit and compliance automation"
+      }
+    },
+    {
+      "id": "cost",
+      "name": "Cost awareness",
+      "weight": 0.7,
+      "levels": {
+        "1": "Ignores cost",
+        "2": "Mentions cost when asked",
+        "3": "Designs with cost in mind: right-sizing, autoscaling, showback per team",
+        "4": "FinOps built into the platform: budgets, alerts, cost per service visible to its owners"
+      }
+    },
+    {
+      "id": "communication",
+      "name": "Communication and trade-offs",
+      "weight": 1.0,
+      "levels": {
+        "1": "Unclear; no rationale",
+        "2": "Explains decisions when asked",
+        "3": "Clear rationale and trade-offs (build vs buy, standardise vs flexibility)",
+        "4": "Influences without authority; brings teams along; sequencing and migration plans are realistic"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "interview-prep",
+  "displayName": "Interview Prep",
+  "version": "0.1.0",
+  "description": "Realistic mock interviews for Forward Deployed Engineer, platform engineering, system design and coding roles: an interviewer subagent that doesn't give answers away, fixed weighted rubrics, evidence-based scorecards and progress tracking across sessions.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["interview", "career", "system-design", "fde", "platform-engineering", "coding", "mock-interview"]
+}

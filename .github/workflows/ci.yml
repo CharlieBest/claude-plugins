@@ -15,4 +15,6 @@ jobs:
           claude plugin validate .
           for p in plugins/*/; do claude plugin validate "$p"; done
       - run: python scripts/sync_lib.py --check
-      - run: pip install pytest && python -m pytest -q tests/
+      - run: pip install pytest pyyaml && python -m pytest -q tests/
+      - name: lint this repo's own Claude context
+        run: python3 plugins/context-doctor/scripts/context_doctor.py . --fail-on high

@@ -1,0 +1,10 @@
+{
+  "name": "homelab",
+  "displayName": "Homelab",
+  "version": "0.1.0",
+  "description": "Skill pack for self-hosters: Proxmox VMs, LXCs and templates, Docker Compose stacks behind Traefik with real TLS, Tailscale remote access, and 3-2-1 backups - plus a compose security linter and a backup freshness checker.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["homelab", "proxmox", "docker", "compose", "traefik", "tailscale", "backups", "self-hosted"]
+}

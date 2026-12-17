@@ -1,0 +1,89 @@
+{
+  "name": "system-design",
+  "title": "System design interview",
+  "scale": {
+    "1": "Below bar",
+    "2": "Approaching bar",
+    "3": "Meets bar",
+    "4": "Exceeds bar"
+  },
+  "dimensions": [
+    {
+      "id": "requirements",
+      "name": "Requirements and scope",
+      "weight": 1.0,
+      "levels": {
+        "1": "Starts designing straight away; no questions about users, scale or constraints",
+        "2": "Asks some functional questions; misses non-functional needs (scale, latency, consistency)",
+        "3": "Pins down functional and non-functional requirements and rough numbers (QPS, storage) before designing",
+        "4": "Drives scoping: estimates, explicit out-of-scope list, and picks the requirements that shape the design"
+      }
+    },
+    {
+      "id": "high_level",
+      "name": "High-level design",
+      "weight": 1.0,
+      "levels": {
+        "1": "No coherent design, or components with unclear responsibilities",
+        "2": "Workable boxes and arrows but data flow or APIs are vague",
+        "3": "Clear components, APIs and data flow that meet the requirements",
+        "4": "Clean, simple design; justifies each component and removes unnecessary ones"
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data model and storage",
+      "weight": 1.0,
+      "levels": {
+        "1": "No data model or an unsuitable store",
+        "2": "Reasonable store picked without saying why; schema or access patterns unclear",
+        "3": "Schema driven by access patterns; justified store choice; indexes and keys considered",
+        "4": "Partitioning/sharding keys, hot spots, retention and migration considered"
+      }
+    },
+    {
+      "id": "scaling",
+      "name": "Scaling and deep dive",
+      "weight": 1.2,
+      "levels": {
+        "1": "Can't go deeper when probed",
+        "2": "Names scaling techniques (cache, queue, replicas) without fitting them to the bottleneck",
+        "3": "Finds the real bottleneck and scales it with caching, async work, partitioning or replication",
+        "4": "Quantifies the deep dive (numbers, limits) and handles a curveball requirement smoothly"
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "name": "Trade-offs",
+      "weight": 1.2,
+      "levels": {
+        "1": "Presents one option as if it has no downsides",
+        "2": "Mentions alternatives when prompted",
+        "3": "Compares options against the requirements (consistency vs availability, cost vs latency) and decides",
+        "4": "Makes trade-offs explicit unprompted, and says what would change the decision"
+      }
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability and operations",
+      "weight": 0.8,
+      "levels": {
+        "1": "Ignores failure",
+        "2": "Mentions redundancy in general terms",
+        "3": "Covers failure modes, retries/idempotency, monitoring and alerting",
+        "4": "Designs for degradation: backpressure, timeouts, rollouts, runbooks, SLOs"
+      }
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "weight": 0.8,
+      "levels": {
+        "1": "Hard to follow; silent or rambling",
+        "2": "Explains when asked; structure drifts",
+        "3": "Thinks aloud, checks in, keeps a clear structure and the time",
+        "4": "Leads the conversation like a design review; adapts to the interviewer's hints"
+      }
+    }
+  ]
+}

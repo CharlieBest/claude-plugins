@@ -1,0 +1,89 @@
+{
+  "name": "coding",
+  "title": "Coding interview",
+  "scale": {
+    "1": "Below bar",
+    "2": "Approaching bar",
+    "3": "Meets bar",
+    "4": "Exceeds bar"
+  },
+  "dimensions": [
+    {
+      "id": "understanding",
+      "name": "Problem understanding",
+      "weight": 1.0,
+      "levels": {
+        "1": "Misreads the problem or starts coding immediately",
+        "2": "Gets the main case; misses constraints or edge cases",
+        "3": "Restates the problem, asks about inputs/constraints, works an example",
+        "4": "Spots ambiguities and edge cases up front and confirms them"
+      }
+    },
+    {
+      "id": "approach",
+      "name": "Approach",
+      "weight": 1.2,
+      "levels": {
+        "1": "No workable approach",
+        "2": "Brute force only, or a better approach only with heavy hints",
+        "3": "Brute force first, then an efficient approach, explained before coding",
+        "4": "Several approaches compared with complexity; picks the right one quickly"
+      }
+    },
+    {
+      "id": "correctness",
+      "name": "Correctness",
+      "weight": 1.3,
+      "levels": {
+        "1": "Code doesn't work for the main case",
+        "2": "Works for the main case; edge cases fail",
+        "3": "Correct including edge cases, with minor slips fixed by self-review",
+        "4": "Correct first time; can argue why"
+      }
+    },
+    {
+      "id": "code_quality",
+      "name": "Code quality",
+      "weight": 0.8,
+      "levels": {
+        "1": "Hard to read; poor names; duplicated logic",
+        "2": "Readable but messy structure",
+        "3": "Clean, idiomatic, well named, sensibly decomposed",
+        "4": "Production quality: clear interfaces, no needless cleverness"
+      }
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "weight": 0.9,
+      "levels": {
+        "1": "Doesn't test",
+        "2": "Runs the given example only",
+        "3": "Walks through own tests including edge cases; finds own bugs",
+        "4": "Systematic tests (empty, single, large, duplicates, invalid) and explains coverage"
+      }
+    },
+    {
+      "id": "complexity",
+      "name": "Complexity analysis",
+      "weight": 0.8,
+      "levels": {
+        "1": "Can't state complexity",
+        "2": "States time complexity with errors or only when asked",
+        "3": "Correct time and space complexity",
+        "4": "Tight analysis, including amortised costs and what dominates in practice"
+      }
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "weight": 0.8,
+      "levels": {
+        "1": "Silent or unclear",
+        "2": "Explains when asked",
+        "3": "Narrates the plan and decisions while coding",
+        "4": "Clear, calm, collaborative; uses hints well"
+      }
+    }
+  ]
+}

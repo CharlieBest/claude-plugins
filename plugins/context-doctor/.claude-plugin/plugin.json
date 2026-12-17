@@ -1,0 +1,10 @@
+{
+  "name": "context-doctor",
+  "displayName": "Context Doctor",
+  "version": "0.1.0",
+  "description": "Audits a repo's Claude Code context (CLAUDE.md, skills, subagents, commands and hooks) for bloat, conflicting rules, stale paths and scripts, leaked secrets and broken hook config, then helps fix it.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["claude-md", "context", "skills", "hooks", "lint", "developer-experience"]
+}

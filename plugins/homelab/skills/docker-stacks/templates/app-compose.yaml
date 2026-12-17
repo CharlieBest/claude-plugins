@@ -1,0 +1,51 @@
+# Example app behind Traefik with its own database on a private network.
+name: wiki
+
+services:
+  app:
+    image: requarks/wiki:2.5   # pin to a version you've checked
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: wiki
+      DB_PASS: ${DB_PASSWORD}
+      DB_NAME: wiki
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/healthz || exit 1"]
+      interval: 30s
+      retries: 3
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.wiki.rule=Host(`wiki.${DOMAIN}`)
+      - traefik.http.routers.wiki.entrypoints=websecure
+      - traefik.http.routers.wiki.tls.certresolver=le
+      - traefik.http.services.wiki.loadbalancer.server.port=3000
+    networks: [proxy, backend]
+
+  db:
+    image: postgres:16.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: wiki
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wiki"]
+      interval: 10s
+      retries: 5
+    networks: [backend]
+
+volumes:
+  db-data:
+
+networks:
+  proxy:
+    external: true
+  backend:
+    internal: true

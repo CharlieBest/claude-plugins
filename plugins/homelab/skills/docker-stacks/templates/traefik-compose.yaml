@@ -1,0 +1,63 @@
+# Traefik v3 + Docker socket proxy + Let's Encrypt via Cloudflare DNS challenge.
+# 1. docker network create proxy
+# 2. cp .env.example .env and fill in ACME_EMAIL, DOMAIN, CF_DNS_API_TOKEN
+# 3. touch acme/acme.json && chmod 600 acme/acme.json
+# 4. docker compose up -d   (test against the staging CA first: uncomment the caserver line)
+name: traefik
+
+services:
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:v0.3.0   # check for the current release
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1        # Traefik only needs to read containers
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [socket]
+
+  traefik:
+    image: traefik:v3.3   # pin to the current v3 minor
+    restart: unless-stopped
+    depends_on: [socket-proxy]
+    command:
+      - --providers.docker.endpoint=tcp://socket-proxy:2375
+      - --providers.docker.exposedByDefault=false
+      - --providers.docker.network=proxy
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.email=${ACME_EMAIL}
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
+      - --certificatesresolvers.le.acme.dnschallenge.provider=cloudflare
+      # - --certificatesresolvers.le.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
+      - --api.dashboard=true
+      - --ping=true
+      - --log.level=INFO
+    environment:
+      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./acme:/acme
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 30s
+      retries: 3
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dashboard.rule=Host(`traefik.${DOMAIN}`)
+      - traefik.http.routers.dashboard.entrypoints=websecure
+      - traefik.http.routers.dashboard.tls.certresolver=le
+      - traefik.http.routers.dashboard.service=api@internal
+      - traefik.http.routers.dashboard.middlewares=lan-only
+      - traefik.http.middlewares.lan-only.ipallowlist.sourcerange=192.168.0.0/16,10.0.0.0/8,100.64.0.0/10
+    networks: [proxy, socket]
+
+networks:
+  proxy:
+    external: true
+  socket:
+    internal: true

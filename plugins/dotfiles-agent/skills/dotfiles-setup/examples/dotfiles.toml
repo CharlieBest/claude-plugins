@@ -1,0 +1,44 @@
+# Example dotfiles.toml - copy to the root of your dotfiles repo and edit.
+
+[links]
+"shell/.zshrc" = "~/.zshrc"
+"shell/aliases.sh" = "~/.config/shell/aliases.sh"
+"git/.gitconfig" = "~/.gitconfig"
+"git/.gitignore_global" = "~/.gitignore_global"
+"config/nvim" = "~/.config/nvim"
+"config/starship.toml" = "~/.config/starship.toml"
+"config/tmux/tmux.conf" = "~/.tmux.conf"
+
+[[packages]]
+name = "git"
+
+[[packages]]
+name = "ripgrep"
+cmd = "rg"
+
+[[packages]]
+name = "fd"
+cmd = "fd"
+apt = "fd-find"        # Debian/Ubuntu install it as fdfind; alias fd=fdfind in your shell
+
+[[packages]]
+name = "fzf"
+
+[[packages]]
+name = "neovim"
+cmd = "nvim"
+
+[[packages]]
+name = "starship"
+apt = ""               # not in older apt repos: see the step below
+why = "prompt"
+
+[[steps]]
+name = "Install starship (non-Homebrew systems)"
+check = "command -v starship"
+run = "curl -sS https://starship.rs/install.sh | sh"
+
+[[steps]]
+name = "Use zsh as the login shell"
+check = "test \"$SHELL\" = \"$(command -v zsh)\""
+run = "chsh -s $(command -v zsh)"

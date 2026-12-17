@@ -1,0 +1,18 @@
+{
+  "name": "agent-permissions",
+  "displayName": "Agent Permissions",
+  "version": "0.1.0",
+  "description": "A YAML policy engine for Claude Code: per-agent allow/ask/deny rules for bash commands, files read and written, network hosts and MCP tools, enforced by a PreToolUse hook with an audit log.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["security", "permissions", "policy", "governance", "hooks", "subagents", "audit"],
+  "userConfig": {
+    "policy_path": {
+      "type": "string",
+      "title": "Policy file",
+      "description": "Path to the policy, relative to the project. Leave empty to use .claude/agent-policy.yaml (or .yml/.json), then ~/.claude/agent-policy.yaml.",
+      "default": ""
+    }
+  }
+}

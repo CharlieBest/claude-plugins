@@ -1,0 +1,10 @@
+{
+  "name": "incident-commander",
+  "displayName": "Incident Commander",
+  "version": "0.1.0",
+  "description": "Runs an outage end to end: severity triage, a timestamped incident log, status-page updates on a cadence, response metrics (TTD/TTA/TTM/TTR) and a blameless postmortem with owned action items.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["incident", "on-call", "sre", "outage", "postmortem", "status-page", "msp"]
+}

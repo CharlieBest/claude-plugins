@@ -1,0 +1,101 @@
+# agent-permissions policy (https://github.com/CharlieBest/claude-plugins/tree/main/plugins/agent-permissions)
+#
+# Decisions: allow (skip the prompt), ask (always prompt), deny (block), pass (use Claude Code's normal rules).
+# For one check: deny beats ask beats allow. For a whole tool call the strictest check wins, and a call is
+# only auto-allowed when every check in a configured category is allowed.
+#
+# Categories:
+#   bash     whole command lines AND each command inside them (split on ; && || |, $(...), bash -c "...")
+#   read     files read by Read/Grep/Glob and by cat/head/tail/grep/cp/< in Bash
+#   write    files changed by Write/Edit and by rm/mv/cp/tee/> in Bash
+#   network  hosts in WebFetch URLs and in curl/wget/ssh/git URLs in Bash
+#   mcp      MCP tool names, e.g. mcp__github__create_pull_request
+#   tools    whole tool names, e.g. WebSearch, Task
+#
+# Path patterns: ".env" or "*.pem" match a file name anywhere; "src/**" matches from the project root;
+# "~/..." and "/..." are absolute. Bash, mcp and tools patterns use shell-style * and ?.
+# Agents: "*" applies to everyone, "main" is the main conversation, other keys are subagent types.
+
+version: 1
+default: pass
+audit_log: .claude/agent-audit.jsonl
+
+agents:
+  "*":
+    bash:
+      deny:
+        - "rm -rf /*"
+        - "rm -rf ~*"
+        - "rm -rf ."
+        - "git push --force*"
+        - "git push -f*"
+        - "git reset --hard*"
+        - "* | sh"
+        - "* | bash"
+        - "chmod -R 777*"
+        - "mkfs*"
+        - "dd if=*"
+      ask:
+        - "git push*"
+        - "terraform apply*"
+        - "terraform destroy*"
+        - "kubectl delete*"
+        - "kubectl apply*"
+        - "docker system prune*"
+        - "npm publish*"
+        - "gh pr merge*"
+      allow:
+        - "git status*"
+        - "git diff*"
+        - "git log*"
+        - "ls*"
+        - "pwd"
+    read:
+      deny:
+        - ".env"
+        - ".env.*"
+        - "*.pem"
+        - "*.key"
+        - "id_rsa*"
+        - "id_ed25519*"
+        - "~/.ssh/**"
+        - "~/.aws/**"
+        - "~/.kube/config"
+    write:
+      deny:
+        - ".git/**"
+        - "~/.ssh/**"
+        - "~/.bashrc"
+        - "~/.zshrc"
+      ask:
+        - ".github/workflows/**"
+        - "*.lock"
+        - "package-lock.json"
+        - ".claude/agent-policy.yaml"
+    network:
+      allow:
+        - "github.com"
+        - "*.github.com"
+        - "*.githubusercontent.com"
+        - "pypi.org"
+        - "files.pythonhosted.org"
+        - "registry.npmjs.org"
+        - "docs.python.org"
+        - "developer.mozilla.org"
+      default: ask
+    mcp:
+      deny:
+        - "mcp__*__delete_*"
+      ask:
+        - "mcp__*__create_*"
+        - "mcp__*__update_*"
+        - "mcp__*__send_*"
+
+  # Example: a review-only subagent may read anything allowed above but never change files or push.
+  code-reviewer:
+    write:
+      deny: ["**"]
+    bash:
+      deny: ["git commit*", "git push*", "npm install*", "pip install*"]
+    tools:
+      deny: ["Write", "Edit", "MultiEdit", "NotebookEdit"]
