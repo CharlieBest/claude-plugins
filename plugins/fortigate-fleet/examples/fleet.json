@@ -1,0 +1,12 @@
+{
+  "target_firmware": { "default": "7.4.8", "FGT40F": "7.4.8", "FGT60F": "7.4.8", "FGT100F": "7.4.8" },
+  "min_supported": "7.2",
+  "golden": "golden.conf",
+  "audits": "audits.json",
+  "devices": [
+    { "name": "tattu-mcr-fw01", "client": "Tattu", "site": "Manchester", "backup": "backups/tattu-mcr-fw01.conf",
+      "host": "https://203.0.113.10:8443", "token_env": "FGT_TATTU_MCR", "verify_tls": false },
+    { "name": "hickorys-chester-fw01", "client": "Hickory's", "site": "Chester", "backup": "backups/hickorys-chester-fw01.conf" },
+    { "name": "tattu-dxb-fw01", "client": "Tattu", "site": "Dubai", "backup": "backups/tattu-dxb-fw01.conf" }
+  ]
+}

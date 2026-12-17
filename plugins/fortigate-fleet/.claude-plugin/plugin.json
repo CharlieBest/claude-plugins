@@ -1,0 +1,26 @@
+{
+  "name": "fortigate-fleet",
+  "displayName": "FortiGate Fleet",
+  "version": "0.1.0",
+  "description": "Estate-wide FortiGate checks for MSPs: firmware vs target per model, drift from your golden template, security audit of every device's config, and who's overdue an audit - from config backups or live FortiOS REST.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/fortigate-fleet",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["fortigate", "fortinet", "firewall", "firmware", "compliance", "drift", "msp", "mcp"],
+  "userConfig": {
+    "fleet_file": {
+      "type": "file",
+      "title": "Fleet file (fleet.json)",
+      "description": "Lists devices, backups, target firmware and the golden template. Leave empty to try the built-in 3-device example.",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "fleet": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/fleet.py"],
+      "env": { "FLEET_FILE": "${user_config.fleet_file}", "FLEET_EXAMPLE_DIR": "${CLAUDE_PLUGIN_ROOT}/examples" }
+    }
+  }
+}

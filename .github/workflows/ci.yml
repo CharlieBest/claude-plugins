@@ -14,4 +14,5 @@ jobs:
         run: |
           claude plugin validate .
           for p in plugins/*/; do claude plugin validate "$p"; done
+      - run: python scripts/sync_lib.py --check
       - run: pip install pytest && python -m pytest -q tests/

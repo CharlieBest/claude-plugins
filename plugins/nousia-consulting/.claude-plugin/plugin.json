@@ -1,0 +1,11 @@
+{
+  "name": "nousia-consulting",
+  "displayName": "Nousia AI Consulting Kit",
+  "version": "0.1.0",
+  "description": "Run AI consultancy engagements end to end: discovery questions, a scored AI readiness assessment, a priced proposal and statement of work, with UK GDPR / DPIA checks built in.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/nousia-consulting",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["consulting", "ai-strategy", "proposal", "sow", "readiness", "gdpr", "pricing"]
+}

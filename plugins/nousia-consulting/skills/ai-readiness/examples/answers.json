@@ -1,0 +1,7 @@
+{
+  "client": "Orientation Marketing",
+  "personal_data": true,
+  "customer_facing": false,
+  "scores": { "strategy": 4, "data": 3, "process": 2, "people": 4, "technology": 4, "governance": 2 },
+  "notes": "Wants AI to draft campaign reports from GA4 + HubSpot; reports take ~2 days per client per month."
+}

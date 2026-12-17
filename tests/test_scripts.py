@@ -132,3 +132,61 @@ def test_patch_summary_reports_missing_columns(tmp_path, capsys):
     p.write_text("foo,bar\n1,2\n")
     assert patches.main([str(p)]) == 2
     assert "Could not find columns" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------- v0.2 skills: QBR, change risk, menu GP, Nousia
+def run_script(rel, *args):
+    import subprocess
+    repo = ROOT.parent
+    r = subprocess.run([sys.executable, str(repo / rel), *args], capture_output=True, text=True, cwd=repo)
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+def test_client_qbr_numbers():
+    base = "plugins/msp-skills/skills/client-qbr"
+    out = run_script(f"{base}/scripts/build_qbr.py", "--client", "Tattu", "--quarter", "2026-Q4", "--tickets", f"{base}/examples/tickets.csv",
+                     "--devices", f"{base}/examples/devices.csv", "--today", "2026-12-17")
+    assert "| Tickets raised | 10 (1 still open) |" in out and "| SLA met | 60.0% |" in out and "| Priority 1 incidents | 3 |" in out
+    assert "Windows 10 is past end of support" in out and "TATTU-SRV-01" in out and "Patch compliance is 50.0%" in out
+    assert "Fri-Sun" in out  # 6 of 10 tickets on Fri-Sun
+
+
+def test_change_risk_rules():
+    import json as j
+    rs = "plugins/msp-skills/skills/change-request/scripts/risk_score.py"
+    low = j.loads(run_script(rs, "--users", "2", "--services", "email", "--tested", "done-before", "--rollback", "tested"))
+    assert low["level"] == "Low" and low["change_type"].startswith("Standard")
+    norb = j.loads(run_script(rs, "--users", "2", "--services", "email", "--tested", "done-before", "--rollback", "none"))
+    assert norb["level"] == "High"  # no rollback is never low risk
+    pay = j.loads(run_script(rs, "--users", "60", "--services", "epos,payments", "--tested", "none", "--rollback", "untested", "--vendor-change", "yes",
+                             "--hours", "in", "--outage-mins", "30"))
+    assert pay["level"] == "Critical" and "never Fri/Sat" in pay["window"] and any("test transaction" in n for n in pay["notes"])
+    em = j.loads(run_script(rs, "--emergency", "--services", "internet"))
+    assert em["change_type"] == "Emergency" and any("Retrospective" in a for a in em["approvals"])
+
+
+def test_menu_gp_maths():
+    import json as j
+    base = "plugins/hospitality-ops/skills/menu-gp-calculator"
+    r = j.loads(run_script(f"{base}/scripts/menu_gp.py", "--ingredients", f"{base}/examples/ingredients.csv", "--recipes", f"{base}/examples/recipes.csv",
+                           "--menu", f"{base}/examples/menu.csv", "--target", "70", "--json"))
+    d = {x["dish"]: x for x in r["dishes"]}
+    # fish: cod 220g @16.50/kg @92% yield = 3.9457; batter 60g @2.40/kg = 0.144; chips 250g @1.40/kg @90% = 0.3889; peas 100g = 0.1231
+    assert d["Fish and chips"]["cost"] == 4.60
+    assert d["Fish and chips"]["gp_pct"] == 65.5 and d["Fish and chips"]["suggested_price"] == 18.50
+    assert d["Cheeseburger"]["class"] == "Star" and d["Halloumi salad"]["class"] == "Puzzle" and d["Gin and tonic"]["class"] == "Ploughhorse"
+    assert d["Cheeseburger"]["suggested_price"] is None and r["missing"] == []
+
+
+def test_ai_readiness_and_pricing():
+    import json as j
+    base = "plugins/nousia-consulting/skills"
+    s = j.loads(run_script(f"{base}/ai-readiness/scripts/score.py", f"{base}/ai-readiness/examples/answers.json"))
+    assert s["tier"] == "Ready to pilot" and s["score_pct"] == 55 and any("DPIA" in f for f in s["red_flags"])
+    assert {w["dimension"] for w in s["weakest"][:2]} == {"governance", "process"}
+    p = j.loads(run_script(f"{base}/ai-proposal/scripts/price.py", f"{base}/ai-proposal/templates/phases.example.json",
+                           f"{base}/ai-proposal/templates/rates.example.json"))
+    assert p["subtotal"] == 10800 and p["contingency"] == 1080 and p["net"] == 11880 and p["vat"] == 0
+    assert p["monthly"] == [{"phase": "Support retainer", "per_month_net": 1200.0}] and p["warnings"] == []
+    assert sum(m["amount_net"] for m in p["milestones"]) == p["net"]

@@ -1,0 +1,69 @@
+{
+  "name": "halopsa",
+  "displayName": "HaloPSA",
+  "version": "0.1.0",
+  "description": "HaloPSA for Claude: triage the queue, brief yourself on a client, find how a problem was fixed before, and (if you allow it) add private notes and log time.",
+  "author": {
+    "name": "CharlieBest",
+    "url": "https://github.com/CharlieBest"
+  },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/halopsa",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "halopsa",
+    "psa",
+    "service-desk",
+    "msp",
+    "tickets",
+    "mcp"
+  ],
+  "userConfig": {
+    "halo_url": {
+      "type": "string",
+      "title": "HaloPSA URL",
+      "description": "Your Halo address, e.g. https://yourcompany.halopsa.com",
+      "required": true
+    },
+    "client_id": {
+      "type": "string",
+      "title": "API client ID",
+      "description": "Halo \u2192 Configuration \u2192 Integrations \u2192 HaloPSA API \u2192 View Applications \u2192 New (Client ID and Secret, Services). Give it read:tickets read:customers, plus edit:tickets if you allow writes.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "API client secret",
+      "sensitive": true,
+      "required": true,
+      "description": "Stored securely by Claude Code (keychain); never shown to the model."
+    },
+    "tenant": {
+      "type": "string",
+      "title": "Tenant (hosted Halo only)",
+      "description": "Only if your Halo is hosted and your API details page shows a tenant name. Leave empty otherwise.",
+      "default": ""
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Allow private notes and time entries",
+      "description": "Off = read-only. On = Claude can add PRIVATE notes and log time (it can never email customers).",
+      "default": false
+    }
+  },
+  "mcpServers": {
+    "halo": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/halo.py"
+      ],
+      "env": {
+        "HALO_URL": "${user_config.halo_url}",
+        "HALO_CLIENT_ID": "${user_config.client_id}",
+        "HALO_CLIENT_SECRET": "${user_config.client_secret}",
+        "HALO_TENANT": "${user_config.tenant}",
+        "HALO_ALLOW_WRITES": "${user_config.allow_writes}"
+      }
+    }
+  }
+}

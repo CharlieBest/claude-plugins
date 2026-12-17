@@ -1,10 +1,20 @@
 {
   "name": "msp-skills",
   "displayName": "MSP Skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills for MSP engineers: Microsoft 365 starters and leavers, HaloPSA ticket triage, client-friendly incident reports, NinjaOne patch summaries.",
-  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "author": {
+    "name": "CharlieBest",
+    "url": "https://github.com/CharlieBest"
+  },
   "repository": "https://github.com/CharlieBest/claude-plugins",
   "license": "MIT",
-  "keywords": ["msp", "m365", "entra", "halopsa", "ninjaone", "service-desk"]
+  "keywords": [
+    "msp",
+    "m365",
+    "entra",
+    "halopsa",
+    "ninjaone",
+    "service-desk"
+  ]
 }

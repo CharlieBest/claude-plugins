@@ -1,6 +1,6 @@
 {
   "name": "charliebest-plugins",
-  "description": "Plugins and skill packs for MSP engineers, hospitality businesses and AI engineering: FortiGate tooling, M365/HaloPSA/NinjaOne workflows, AI safety hooks, eval-driven development, and hospitality operations.",
+  "description": "Plugins and skill packs for MSP engineers, hospitality businesses and AI consultancies: HaloPSA, NinjaOne, multi-tenant Microsoft 365, FortiGate (single device and whole fleet), email DNS security, AI safety hooks, eval-driven development, hospitality operations and AI consulting.",
   "owner": {
     "name": "CharlieBest",
     "url": "https://github.com/CharlieBest"
@@ -11,35 +11,140 @@
       "source": "./plugins/fortigate-toolkit",
       "description": "Read-only FortiGate MCP server, /fw-audit and /why-blocked commands, a firewall-reviewer subagent, and a skill for writing FortiOS change plans.",
       "category": "networking",
-      "tags": ["fortigate", "fortinet", "firewall", "msp", "security"]
+      "tags": [
+        "fortigate",
+        "fortinet",
+        "firewall",
+        "msp",
+        "security"
+      ]
     },
     {
       "name": "msp-skills",
       "source": "./plugins/msp-skills",
-      "description": "Skills for MSP engineers: M365 starters and leavers, HaloPSA ticket triage, client-friendly incident reports, NinjaOne patch summaries.",
+      "description": "Skills for MSP engineers: M365 starters and leavers, HaloPSA triage, incident reports, NinjaOne patch summaries, client QBRs and CAB change requests with risk scoring.",
       "category": "it-operations",
-      "tags": ["msp", "m365", "halopsa", "ninjaone", "service-desk"]
+      "tags": [
+        "msp",
+        "m365",
+        "halopsa",
+        "ninjaone",
+        "service-desk"
+      ]
     },
     {
       "name": "ai-safety-gate",
       "source": "./plugins/ai-safety-gate",
       "description": "Hooks that stop secrets and personal data reaching the model or a git commit, plus /redteam to attack your own AI agent with llm-redteam.",
       "category": "security",
-      "tags": ["security", "pii", "secrets", "hooks", "red-team"]
+      "tags": [
+        "security",
+        "pii",
+        "secrets",
+        "hooks",
+        "red-team"
+      ]
     },
     {
       "name": "eval-driven-dev",
       "source": "./plugins/eval-driven-dev",
       "description": "/eval runs llm-eval-harness against a baseline and reports regressions; an eval-writer subagent turns bug reports into new test cases.",
       "category": "ai-engineering",
-      "tags": ["evals", "testing", "llm", "ci"]
+      "tags": [
+        "evals",
+        "testing",
+        "llm",
+        "ci"
+      ]
     },
     {
       "name": "hospitality-ops",
       "source": "./plugins/hospitality-ops",
-      "description": "Skills for bars, restaurants and hotels: UK 14-allergen matrix builder, rota planner with Working Time Regulations checks, supplier price comparison, guest complaint replies.",
+      "description": "Skills for bars, restaurants and hotels: UK 14-allergen matrix, rota planner with Working Time checks, supplier price comparison, menu GP calculator with menu engineering, guest complaint replies.",
       "category": "hospitality",
-      "tags": ["hospitality", "allergens", "rota", "procurement", "customer-service"]
+      "tags": [
+        "hospitality",
+        "allergens",
+        "rota",
+        "procurement",
+        "customer-service"
+      ]
+    },
+    {
+      "name": "halopsa",
+      "source": "./plugins/halopsa",
+      "description": "HaloPSA MCP server: urgency-ranked triage queue, client briefs, 'has this happened before' search; optional private notes and time logging. Never emails customers.",
+      "category": "it-operations",
+      "tags": [
+        "halopsa",
+        "psa",
+        "service-desk",
+        "msp"
+      ]
+    },
+    {
+      "name": "m365-admin",
+      "source": "./plugins/m365-admin",
+      "description": "Multi-tenant Microsoft 365 via Graph: health score, MFA gaps, admin roles, suspicious mailbox forwarding (BEC), wasted licences, stale accounts; optional starters and leavers with UPN confirmation.",
+      "category": "it-operations",
+      "tags": [
+        "microsoft-365",
+        "entra-id",
+        "security",
+        "mfa",
+        "msp"
+      ]
+    },
+    {
+      "name": "email-dns-doctor",
+      "source": "./plugins/email-dns-doctor",
+      "description": "SPF (10-lookup limit), DKIM, DMARC, MX, MTA-STS and TLS-RPT checks with exact fix records and a staged DMARC rollout. Also a standalone CLI.",
+      "category": "security",
+      "tags": [
+        "dns",
+        "email",
+        "spf",
+        "dkim",
+        "dmarc"
+      ]
+    },
+    {
+      "name": "fortigate-fleet",
+      "source": "./plugins/fortigate-fleet",
+      "description": "Estate-wide FortiGate: firmware vs target per model, drift from a golden template, security audit of every config, overdue audits - from backups or read-only FortiOS REST.",
+      "category": "networking",
+      "tags": [
+        "fortigate",
+        "firmware",
+        "compliance",
+        "drift",
+        "msp"
+      ]
+    },
+    {
+      "name": "ninjaone",
+      "source": "./plugins/ninjaone",
+      "description": "Read-only NinjaOne RMM: what's on fire today across all clients, patch compliance per organisation, device deep-dives.",
+      "category": "it-operations",
+      "tags": [
+        "ninjaone",
+        "rmm",
+        "patching",
+        "monitoring",
+        "msp"
+      ]
+    },
+    {
+      "name": "nousia-consulting",
+      "source": "./plugins/nousia-consulting",
+      "description": "AI consultancy kit: discovery call sheets, scored AI readiness assessment, priced proposals and SoWs with UK GDPR/DPIA checks.",
+      "category": "business",
+      "tags": [
+        "consulting",
+        "ai-strategy",
+        "proposal",
+        "pricing"
+      ]
     }
   ]
 }

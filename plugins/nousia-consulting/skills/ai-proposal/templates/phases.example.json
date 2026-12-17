@@ -1,0 +1,11 @@
+{
+  "client": "Orientation Marketing",
+  "tier": "Ready to pilot",
+  "personal_data": true,
+  "phases": [
+    { "name": "Discovery", "days": 3, "deliverables": ["Process map", "Data access check", "Success metric", "DPIA screening"] },
+    { "name": "Pilot - automated campaign reports", "days": 10, "deliverables": ["Working report generator for 3 clients", "Eval suite (20 sample reports)", "DPIA"] },
+    { "name": "Rollout", "days": 5, "deliverables": ["All clients onboarded", "Staff training", "Handover documentation"] },
+    { "name": "Support retainer", "days": 2, "monthly": true, "deliverables": ["Monitoring", "Monthly improvements"] }
+  ]
+}

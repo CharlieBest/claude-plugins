@@ -1,0 +1,70 @@
+{
+  "name": "m365-admin",
+  "displayName": "Microsoft 365 Admin (multi-tenant)",
+  "version": "0.1.0",
+  "description": "Microsoft 365 security and admin across your client tenants: MFA gaps, admins, suspicious mailbox forwarding (business email compromise), wasted licences, stale accounts, security defaults - plus starter and leaver actions when you allow writes.",
+  "author": {
+    "name": "CharlieBest",
+    "url": "https://github.com/CharlieBest"
+  },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/m365-admin",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "microsoft-365",
+    "entra-id",
+    "graph",
+    "msp",
+    "security",
+    "mfa",
+    "mcp"
+  ],
+  "userConfig": {
+    "client_id": {
+      "type": "string",
+      "title": "App registration client ID",
+      "description": "A multi-tenant Entra app (in your MSP tenant) with admin consent granted in each client tenant. See the plugin README for the permission list.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "App client secret",
+      "sensitive": true,
+      "required": true,
+      "description": "Stored securely by Claude Code (keychain); never shown to the model."
+    },
+    "tenants": {
+      "type": "string",
+      "title": "Client tenants",
+      "description": "name=tenant-id pairs, comma separated, e.g. tattu=00000000-0000-0000-0000-000000000000, hickorys=contoso.onmicrosoft.com",
+      "required": true
+    },
+    "default_tenant": {
+      "type": "string",
+      "title": "Default tenant name",
+      "default": "",
+      "description": "Default tenant name"
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Allow starter / leaver actions",
+      "description": "Off = read-only reports. On = create users, assign licences and offboard leavers (each still asks your permission in Claude Code).",
+      "default": false
+    }
+  },
+  "mcpServers": {
+    "m365": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/m365.py"
+      ],
+      "env": {
+        "M365_CLIENT_ID": "${user_config.client_id}",
+        "M365_CLIENT_SECRET": "${user_config.client_secret}",
+        "M365_TENANTS": "${user_config.tenants}",
+        "M365_DEFAULT_TENANT": "${user_config.default_tenant}",
+        "M365_ALLOW_WRITES": "${user_config.allow_writes}"
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "ninjaone",
+  "displayName": "NinjaOne",
+  "version": "0.1.0",
+  "description": "Read-only NinjaOne RMM for Claude: 'what's on fire today' across every client (alerts, offline servers, failed patches, low disk, AV threats), patch compliance per organisation, and device deep-dives.",
+  "author": {
+    "name": "CharlieBest",
+    "url": "https://github.com/CharlieBest"
+  },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/ninjaone",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ninjaone",
+    "ninjarmm",
+    "rmm",
+    "patching",
+    "msp",
+    "monitoring",
+    "mcp"
+  ],
+  "userConfig": {
+    "instance": {
+      "type": "string",
+      "title": "NinjaOne instance",
+      "description": "eu.ninjarmm.com (UK/EU), app.ninjarmm.com (US), ca., oc. or us2.ninjarmm.com",
+      "default": "eu.ninjarmm.com"
+    },
+    "client_id": {
+      "type": "string",
+      "title": "API client ID",
+      "description": "Administration \u2192 Apps \u2192 API \u2192 Client App IDs \u2192 Add: platform API Services (machine-to-machine), scope Monitoring, grant Client Credentials.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "API client secret",
+      "sensitive": true,
+      "required": true,
+      "description": "Stored securely by Claude Code (keychain); never shown to the model."
+    }
+  },
+  "mcpServers": {
+    "ninja": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/ninja.py"
+      ],
+      "env": {
+        "NINJA_INSTANCE": "${user_config.instance}",
+        "NINJA_CLIENT_ID": "${user_config.client_id}",
+        "NINJA_CLIENT_SECRET": "${user_config.client_secret}"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+name,type,os,purchase_year,patches_pending,last_seen_days
+TATTU-OFFICE-01,workstation,Windows 10 Pro 22H2,2019,4,0
+TATTU-OFFICE-02,workstation,Windows 11 Pro 24H2,2024,0,0
+TATTU-MGR-LT01,laptop,Windows 11 Pro 23H2,2021,2,1
+TATTU-MGR-LT02,laptop,Windows 10 Pro 22H2,2020,0,45
+TATTU-SRV-01,server,Windows Server 2016,2018,6,0
+TATTU-FW01,firewall,FortiOS 7.4.8,2023,0,0

@@ -1,0 +1,9 @@
+{
+  "_note": "PLACEHOLDER numbers - replace with your own rates before using.",
+  "currency": "GBP",
+  "day_rate": 600,
+  "contingency_pct": 10,
+  "vat_registered": false,
+  "vat_pct": 20,
+  "milestones": [40, 40, 20]
+}

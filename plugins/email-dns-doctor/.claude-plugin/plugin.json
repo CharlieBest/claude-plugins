@@ -1,0 +1,26 @@
+{
+  "name": "email-dns-doctor",
+  "displayName": "Email DNS Doctor",
+  "version": "0.1.0",
+  "description": "Checks a domain's email security - SPF (incl. the 10-lookup limit), DKIM, DMARC, MX, MTA-STS and TLS-RPT - explains what's wrong in plain English and gives the exact DNS records to fix it, with a staged DMARC rollout.",
+  "author": { "name": "CharlieBest", "url": "https://github.com/CharlieBest" },
+  "homepage": "https://github.com/CharlieBest/claude-plugins/tree/main/plugins/email-dns-doctor",
+  "repository": "https://github.com/CharlieBest/claude-plugins",
+  "license": "MIT",
+  "keywords": ["dns", "email", "spf", "dkim", "dmarc", "deliverability", "security", "msp", "mcp"],
+  "userConfig": {
+    "doh_url": {
+      "type": "string",
+      "title": "DNS-over-HTTPS resolver",
+      "description": "JSON DoH endpoint. Default Cloudflare; https://dns.google/resolve also works.",
+      "default": "https://cloudflare-dns.com/dns-query"
+    }
+  },
+  "mcpServers": {
+    "dns": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/dnsdoctor.py", "--mcp"],
+      "env": { "DNS_DOH_URL": "${user_config.doh_url}" }
+    }
+  }
+}
